@@ -1,0 +1,21 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(5.5 -1.5) scale(0.78)">
+<path d="M7 17.5A4.2 4.2 0 0 1 6.6 9.1A5.5 5.5 0 0 1 17 8.6A4.5 4.5 0 0 1 17.5 17.5Z" fill="url(#back)"/>
+</g>
+<g transform="translate(0 -1.5) scale(0.92)">
+<path d="M7 17.5A4.2 4.2 0 0 1 6.6 9.1A5.5 5.5 0 0 1 17 8.6A4.5 4.5 0 0 1 17.5 17.5Z" transform="translate(0 0.5)" fill="black" fill-opacity="0.15"/>
+<path d="M7 17.5A4.2 4.2 0 0 1 6.6 9.1A5.5 5.5 0 0 1 17 8.6A4.5 4.5 0 0 1 17.5 17.5Z" fill="url(#dark)"/>
+</g>
+<path d="M3 18.5H14.5C16 18.5 16.5 17.6 16.5 16.9" stroke="#3397F5" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M6 21.2H18C19.6 21.2 20.4 20.4 20.4 19.4" stroke="#3397F5" stroke-width="1.5" stroke-linecap="round"/>
+<defs>
+<linearGradient id="dark" x1="12" y1="5" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#C8D4DC"/>
+<stop offset="1" stop-color="#919FA6"/>
+</linearGradient>
+<linearGradient id="back" x1="12" y1="3" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8496A6"/>
+<stop offset="1" stop-color="#5A6978"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,20 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path transform="translate(6 7.5) scale(0.55)" d="M2.5 -8A8 8 0 1 0 8 3.5A7 7 0 0 1 2.5 -8Z" fill="url(#sun)"/>
+<path d="M13.6 16V14A5 5 0 1 1 17.4 14V16Z" fill="url(#warm)"/>
+<path d="M13.3 16H17.7V18.5C17.7 19.6 16.8 20.5 15.7 20.5H15.3C14.2 20.5 13.3 19.6 13.3 18.5V16Z" fill="url(#steel)"/>
+<defs>
+<linearGradient id="sun" x1="12" y1="2" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F1DD96"/>
+<stop offset="0.5" stop-color="#F7C33B"/>
+<stop offset="1" stop-color="#FFB951"/>
+</linearGradient>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="warm" x1="15" y1="4" x2="15" y2="16" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFC27A"/>
+<stop offset="1" stop-color="#F08A3C"/>
+</linearGradient>
+</defs>
+</svg>

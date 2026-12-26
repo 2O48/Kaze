@@ -1,0 +1,10 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css" id="current-color-scheme">
+.ColorScheme-Text { color:#111111; }
+</style>
+</defs>
+<path d="M7.11 16.88A3.91 3.91 0 0 1 6.74 9.06A5.12 5.12 0 0 1 16.41 8.60A4.19 4.19 0 0 1 16.88 16.88Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M10.4 10.6A1.7 1.7 0 1 1 12.6 12.2Q12 12.5 12 13.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<circle cx="12" cy="15" r="0.7" fill="currentColor" class="ColorScheme-Text" />
+</svg>

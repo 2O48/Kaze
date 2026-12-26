@@ -1,0 +1,17 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 4C5 2.9 5.9 2 7 2H14.5L19 6.5V20C19 21.1 18.1 22 17 22H7C5.9 22 5 21.1 5 20V4Z" fill="url(#steel)"/>
+<rect x="7" y="3.5" width="1.5" height="3.5" rx="0.5" fill="#F7C33B"/>
+<rect x="9.5" y="3.5" width="1.5" height="3.5" rx="0.5" fill="#F7C33B"/>
+<rect x="12" y="3.5" width="1.5" height="3.5" rx="0.5" fill="#F7C33B"/>
+<rect x="7" y="10.5" width="10" height="9" rx="1" fill="url(#screen)"/>
+<defs>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="screen" x1="12" y1="4" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#42B0FF"/>
+<stop offset="1" stop-color="#126CD7"/>
+</linearGradient>
+</defs>
+</svg>

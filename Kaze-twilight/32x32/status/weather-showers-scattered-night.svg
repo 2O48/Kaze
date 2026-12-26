@@ -1,0 +1,24 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path transform="translate(16 6.7) scale(0.6)" d="M2.5 -8A8 8 0 1 0 8 3.5A7 7 0 0 1 2.5 -8Z" fill="url(#sun)"/>
+<g transform="translate(1 -0.2) scale(0.88)">
+<path d="M7 17.5A4.2 4.2 0 0 1 6.6 9.1A5.5 5.5 0 0 1 17 8.6A4.5 4.5 0 0 1 17.5 17.5Z" transform="translate(0 0.5)" fill="black" fill-opacity="0.15"/>
+<path d="M7 17.5A4.2 4.2 0 0 1 6.6 9.1A5.5 5.5 0 0 1 17 8.6A4.5 4.5 0 0 1 17.5 17.5Z" fill="url(#cloud)"/>
+</g>
+<path d="M8.5 17L7.5 20" stroke="url(#blue)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M15 17L14 20" stroke="url(#blue)" stroke-width="1.6" stroke-linecap="round"/>
+<defs>
+<linearGradient id="sun" x1="12" y1="2" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F1DD96"/>
+<stop offset="0.5" stop-color="#F7C33B"/>
+<stop offset="1" stop-color="#FFB951"/>
+</linearGradient>
+<linearGradient id="cloud" x1="12" y1="5" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#EFF3F5"/>
+<stop offset="1" stop-color="#B4D8F1"/>
+</linearGradient>
+<linearGradient id="blue" x1="12" y1="15" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#42B0FF"/>
+<stop offset="1" stop-color="#126CD7"/>
+</linearGradient>
+</defs>
+</svg>

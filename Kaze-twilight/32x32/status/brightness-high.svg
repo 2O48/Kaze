@@ -1,0 +1,18 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="5" fill="url(#sun)"/>
+<path d="M12 5.7V3.9" transform="rotate(0 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(45 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(90 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(135 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(180 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(225 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(270 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 5.7V3.9" transform="rotate(315 12 12)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<defs>
+<linearGradient id="sun" x1="12" y1="2" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F1DD96"/>
+<stop offset="0.5" stop-color="#F7C33B"/>
+<stop offset="1" stop-color="#FFB951"/>
+</linearGradient>
+</defs>
+</svg>

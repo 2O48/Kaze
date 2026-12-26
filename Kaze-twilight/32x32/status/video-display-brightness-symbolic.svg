@@ -1,0 +1,30 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 16H14L14.7 20.5H9.3L10 16Z" fill="url(#steel)"/>
+<rect x="8" y="20" width="8" height="1" rx="0.5" fill="url(#steel)"/>
+<rect x="2" y="3" width="20" height="14" rx="2" fill="url(#steel)"/>
+<rect x="3" y="4" width="18" height="12" rx="1" fill="url(#screen)"/>
+<circle cx="12" cy="10" r="2.4" fill="url(#sun)"/>
+<path d="M12 6.3V5.8" transform="rotate(0 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(45 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(90 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(135 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(180 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(225 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(270 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M12 6.3V5.8" transform="rotate(315 12 10)" stroke="#F7C33B" stroke-width="1.6" stroke-linecap="round"/>
+<defs>
+<linearGradient id="sun" x1="12" y1="2" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F1DD96"/>
+<stop offset="0.5" stop-color="#F7C33B"/>
+<stop offset="1" stop-color="#FFB951"/>
+</linearGradient>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="screen" x1="12" y1="4" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#42B0FF"/>
+<stop offset="1" stop-color="#126CD7"/>
+</linearGradient>
+</defs>
+</svg>
