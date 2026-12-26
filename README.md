@@ -1,3 +1,5 @@
+![Kaze icons on a Plasma desktop](./readme/banner.svg)
+
 ## Project Kaze
 
 The Breeze icons, as the default theme icons for KDE 5 and 6, are classic. However, they have gradually fallen behind popular aesthetics. The unofficial project *Kaze* is a refresh of the Breeze theme icons. It won't be very fancy or attractive, but it aims to achieve the classical and universal appeal of the Breeze icons.
