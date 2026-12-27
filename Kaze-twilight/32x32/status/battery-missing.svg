@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="18" y="10" width="4" height="4" rx="1" fill="url(#steel)"/>
+<rect x="2" y="6" width="18" height="12" rx="2" fill="url(#steel)"/>
+<path d="M9.2 10.2A1.9 1.9 0 1 1 11.6 12Q11 12.3 11 13" stroke="#EFF3F5" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="11" cy="15" r="0.8" fill="#EFF3F5"/>
+<defs>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+</defs>
+</svg>
