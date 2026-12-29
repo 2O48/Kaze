@@ -1,0 +1,23 @@
+# Maintainer: niruxx <niruxx@users.noreply.github.com>
+# Builds from the checkout it sits in: KAZE_VERSION=2026.12.26 makepkg
+
+pkgname=kaze-icon-theme
+pkgver=${KAZE_VERSION:-$(date +%Y.%m.%d)}
+pkgrel=1
+pkgdesc="Refresh of the KDE Breeze icons, in dark, light and twilight variants"
+arch=(any)
+url="https://github.com/2O48/Kaze"
+license=(GPL-3.0-only)
+depends=(hicolor-icon-theme)
+optdepends=("breeze-icons: fallback for icons Kaze doesn't cover")
+provides=(kaze-icon-theme-git)
+conflicts=(kaze-icon-theme-git)
+options=(!strip !debug)
+
+package() {
+    cd "$startdir/../.."
+    install -d "$pkgdir/usr/share/icons"
+    cp -RP Kaze-dark Kaze-light Kaze-twilight "$pkgdir/usr/share/icons/"
+    chmod -R u=rwX,go=rX "$pkgdir/usr/share/icons"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

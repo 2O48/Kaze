@@ -1,0 +1,119 @@
+name: Packages
+
+# Push a dated tag like 2026.12.26 to publish a release.
+# Changes to the packaging only build and test the packages.
+on:
+  push:
+    tags: ["20[0-9][0-9].[0-9][0-9].[0-9][0-9]*"]
+    branches: [main]
+    paths: ["packaging/**", ".github/workflows/release.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - id: version
+        run: |
+          if [[ $GITHUB_REF_TYPE == tag ]]; then v=$GITHUB_REF_NAME; else v=$(date +%Y.%m.%d); fi
+          [[ $v =~ ^[0-9]{4}(\.[0-9]+)+$ ]] || { echo "Tags should look like 2026.12.26"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  arch:
+    needs: version
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    env:
+      KAZE_VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          pacman -Syu --noconfirm hicolor-icon-theme diffutils
+          useradd -m builder
+          mkdir dist
+          chown builder packaging/arch dist
+          cd packaging/arch
+          runuser -u builder -- env PKGDEST="$GITHUB_WORKSPACE/dist" PKGEXT=.pkg.tar.zst PACKAGER="niruxx <niruxx@users.noreply.github.com>" makepkg
+      - name: Install and remove
+        run: |
+          pacman -U --noconfirm dist/*.pkg.tar.zst
+          packaging/check.sh installed
+          pacman -R --noconfirm kaze-icon-theme
+          packaging/check.sh removed
+      - uses: actions/upload-artifact@v7
+        with: { name: arch, path: dist/*, if-no-files-found: error }
+
+  fedora:
+    needs: version
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    env:
+      KAZE_VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          dnf install -y rpm-build diffutils findutils
+          rpmbuild -bb --define "kaze_version $KAZE_VERSION" --define "kaze_source $PWD" --define "_rpmdir $PWD/dist" packaging/fedora/kaze-icon-theme.spec
+      - name: Install and remove
+        run: |
+          dnf install -y dist/noarch/*.rpm
+          packaging/check.sh installed
+          dnf remove -y kaze-icon-theme
+          packaging/check.sh removed
+      - uses: actions/upload-artifact@v7
+        with: { name: fedora, path: dist/noarch/*, if-no-files-found: error }
+
+  debian:
+    needs: version
+    runs-on: ubuntu-latest
+    container: debian:stable
+    env:
+      KAZE_VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: mkdir dist && packaging/debian/build.sh "$KAZE_VERSION" dist
+      - uses: actions/upload-artifact@v7
+        with: { name: debian, path: dist/*, if-no-files-found: error }
+
+  debian-install:
+    needs: debian
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        image: ["debian:stable", "ubuntu:latest"]
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: debian, path: dist }
+      - name: Install and remove
+        run: |
+          apt-get update
+          apt-get install -y ./dist/*.deb
+          packaging/check.sh installed
+          apt-get purge -y kaze-icon-theme
+          packaging/check.sh removed
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [arch, fedora, debian, debian-install]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: dist, merge-multiple: true }
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file packaging/release-notes.md
