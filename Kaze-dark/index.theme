@@ -8,7 +8,7 @@ Example=x-directory-normal
 FollowsColorScheme=true
 
 Directories=64x64/actions,64x64/apps,64x64/places,64x64/devices,64x64/mimetypes,24x24/places,24x24/status,24x24/devices,24x24/actions,24x24/categories,24x24/preferences,32x32/status
-ScaledDirectories=24x24@2x/status,32x32@2x/status,24x24@3x/status,32x32@3x/status
+ScaledDirectories=24x24@2x/status,32x32@2x/status,24x24@2x/places,24x24@3x/status,32x32@3x/status,24x24@3x/places
 
 [64x64/actions]
 Context=Actions
@@ -110,4 +110,20 @@ Size=32
 Scale=3
 MinSize=29
 MaxSize=63
+Type=Scalable
+
+[24x24@2x/places]
+Context=Places
+Size=24
+Scale=2
+MinSize=16
+MaxSize=28
+Type=Scalable
+
+[24x24@3x/places]
+Context=Places
+Size=24
+Scale=3
+MinSize=16
+MaxSize=28
 Type=Scalable
