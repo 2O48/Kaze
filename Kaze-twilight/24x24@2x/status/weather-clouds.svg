@@ -1,0 +1,14 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css" id="current-color-scheme">
+.ColorScheme-Text { color:#111111; }
+</style>
+</defs>
+<path d="M7.38 18.45A3.11 3.11 0 0 1 7.08 12.23A4.07 4.07 0 0 1 14.78 11.86A3.33 3.33 0 0 1 15.15 18.45Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M12.90 8.50L12.92 8.30L12.94 8.10L12.99 7.90L13.04 7.70L13.11 7.51L13.19 7.33L13.29 7.15L13.40 6.98L13.51 6.81L13.64 6.66L13.79 6.51L13.94 6.38L14.10 6.25L14.26 6.14L14.44 6.04L14.62 5.95L14.81 5.87L15.00 5.81L15.20 5.76L15.40 5.73L15.60 5.71L15.80 5.70L16.00 5.71L16.20 5.73L16.40 5.76L16.60 5.81L16.79 5.87L16.98 5.95L17.16 6.04L17.34 6.14L17.50 6.25L17.66 6.38L17.81 6.51L17.96 6.66L18.09 6.81L18.20 6.98L18.31 7.15L18.41 7.33L18.49 7.51L18.56 7.70L18.61 7.90L18.66 8.10L18.68 8.30L18.70 8.50L18.70 8.70L18.68 8.90L18.66 9.10L18.61 9.30L18.56 9.50L18.49 9.69L18.41 9.87L18.31 10.05L18.20 10.22L18.09 10.39L17.96 10.54L17.81 10.69L17.66 10.82L17.50 10.95L17.34 11.06L17.16 11.16L16.98 11.25L16.79 11.33" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M20.30 8.60L20.90 8.60L21.50 8.60" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M18.98 11.78L19.41 12.21L19.83 12.63" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M12.62 5.42L12.19 4.99L11.77 4.57" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M15.80 4.10L15.80 3.50L15.80 2.90" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M18.98 5.42L19.41 4.99L19.83 4.57" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+</svg>

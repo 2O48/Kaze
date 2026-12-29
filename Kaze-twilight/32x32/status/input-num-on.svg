@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2.5" y="3" width="19" height="18.5" rx="3" fill="url(#steel)"/>
+<rect x="4.5" y="3.8" width="15" height="14.2" rx="2.2" fill="url(#face)"/>
+<path d="M10 8.6L12.4 6.8V14.6M10 14.6H14.6" stroke="#2585E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="face" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFF3F5"/>
+<stop offset="1" stop-color="#C8D4DC"/>
+</linearGradient>
+</defs>
+</svg>

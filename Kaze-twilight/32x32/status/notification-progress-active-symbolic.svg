@@ -1,0 +1,16 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.01 8.88C18.01 5.08 15.29 2 12 2C8.71 2 5.99 5.08 5.99 8.88V12.42C5.99 14.25 4.66 16.24 4 17H20C19.34 16.24 18.01 14.25 18.01 12.42Z" fill="url(#gold)"/>
+<path d="M12 20C13.66 20 15 18.66 15 17H9C9 18.66 10.34 20 12 20Z" fill="url(#steel)"/>
+<circle cx="18" cy="18" r="4.7" fill="#2585E8"/>
+<path d="M18 15.8V20M16.2 18.4L18 20.2L19.8 18.4" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="gold" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD75E"/>
+<stop offset="1" stop-color="#F0A020"/>
+</linearGradient>
+</defs>
+</svg>
