@@ -1,0 +1,17 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style type="text/css" id="current-color-scheme">
+.ColorScheme-Text { color:#111111; }
+</style>
+</defs>
+<path d="M7.50 14.95A3.78 3.78 0 0 1 7.14 7.39A4.95 4.95 0 0 1 16.50 6.94A4.05 4.05 0 0 1 16.95 14.95Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M7.50 17.30L7.50 19.90" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M6.37 17.95L8.63 19.25" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M6.37 19.25L8.63 17.95" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M12.00 17.30L12.00 19.90" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M10.87 17.95L13.13 19.25" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M10.87 19.25L13.13 17.95" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M16.50 17.30L16.50 19.90" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M15.37 17.95L17.63 19.25" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+<path d="M15.37 19.25L17.63 17.95" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text" />
+</svg>

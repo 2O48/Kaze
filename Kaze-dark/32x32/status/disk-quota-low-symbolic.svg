@@ -1,0 +1,16 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 16.2C3 16.1 3 15.9 3.05 15.8L5.64 4.55C5.85 3.64 6.66 3 7.59 3H16.41C17.34 3 18.15 3.64 18.36 4.55L20.95 15.8C21 15.9 21 16.1 21 16.2V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19Z" fill="url(#gray)"/>
+<rect x="3" y="15.2" width="18" height="5.8" rx="1" fill="url(#steel)"/>
+<rect x="5" y="16.9" width="14" height="2.4" rx="1.2" fill="#23262A"/>
+<rect x="5" y="16.9" width="7.5" height="2.4" rx="1.2" fill="#2BC47E"/>
+<defs>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="gray" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C8D4DC"/>
+<stop offset="1" stop-color="#919FA6"/>
+</linearGradient>
+</defs>
+</svg>

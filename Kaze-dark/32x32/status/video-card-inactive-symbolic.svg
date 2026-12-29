@@ -1,0 +1,24 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="5" width="18.5" height="11.5" rx="1.6" fill="url(#green)"/>
+<rect x="1.5" y="3.5" width="1.8" height="16" rx="0.7" fill="url(#gray)"/>
+<circle cx="10.5" cy="10.7" r="4" fill="url(#steel)"/>
+<circle cx="10.5" cy="10.7" r="1.3" fill="#C8D4DC"/>
+<rect x="16" y="7.4" width="3.6" height="6.6" rx="0.6" fill="#3C3B3B"/>
+<rect x="6" y="16.5" width="9" height="2" rx="0.4" fill="#E0A020"/>
+<circle cx="18" cy="18" r="4.7" fill="#D9303E"/>
+<path d="M16.2 16.2L19.8 19.8M19.8 16.2L16.2 19.8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="steel" x1="9" y1="3" x2="14" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A6978"/>
+<stop offset="1" stop-color="#3C3B3B"/>
+</linearGradient>
+<linearGradient id="gray" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C8D4DC"/>
+<stop offset="1" stop-color="#919FA6"/>
+</linearGradient>
+<linearGradient id="green" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3FD383"/>
+<stop offset="1" stop-color="#15B279"/>
+</linearGradient>
+</defs>
+</svg>
