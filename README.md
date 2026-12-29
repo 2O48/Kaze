@@ -99,7 +99,7 @@ A bigger, bolder bolt, so you can tell you're plugged in even on a small screen.
 
 ### 📜 Install script
 
-Download the project and run `optional.sh`:
+Use `optional.sh` if your distro has no Kaze package yet, or if you'd rather not use one. Download the project and run it:
 
 ```sh
 git clone --depth 1 https://github.com/2O48/Kaze.git
@@ -112,6 +112,12 @@ It opens a menu with these options:
 - 👤 **Install for me only**, no admin password needed
 - 👥 **Install for all users** on the computer, which asks for your admin password
 - 🗑️ **Uninstall** either one
+
+> [!NOTE]
+> **Installing a package after using `optional.sh` or copying the icons by hand?** Remove that copy first, or the old icons may keep showing. Use either the script or the package, not both.
+>
+> - Installed just for you: `./optional.sh uninstall`
+> - Installed for all users: `./optional.sh uninstall --system`
 
 ### 🎯 Pick a variant
 
