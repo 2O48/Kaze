@@ -7,6 +7,8 @@ on:
     tags: ["20[0-9][0-9].[0-9][0-9].[0-9][0-9]*"]
     branches: [main]
     paths: ["packaging/**", ".github/workflows/release.yml"]
+  pull_request:
+    paths: ["packaging/**", ".github/workflows/release.yml"]
 
 permissions:
   contents: read
