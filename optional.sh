@@ -6,6 +6,9 @@
 set -euo pipefail
 
 THEMES=(Kaze-dark Kaze-light Kaze-twilight)
+# Only used by Dolphin, see sidebar_icons
+SIDEBAR_THEMES=("${THEMES[@]/%/-sidebar}")
+ALL_THEMES=("${THEMES[@]}" "${SIDEBAR_THEMES[@]}")
 SOURCE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 LOCAL_DIR="${XDG_DATA_HOME:-${HOME:?HOME is not set}/.local/share}/icons"
 # /usr/share belongs to the package manager, so stay out of it
@@ -22,6 +25,9 @@ Commands:
   install --system    Install for all users (asks for admin rights)
   uninstall           Uninstall for the current user
   uninstall --system  Uninstall for all users (asks for admin rights)
+  sidebar             Also make drives and your own folders monochrome in
+                      Dolphin's sidebar, at every size (optional)
+  sidebar --undo      Go back to the default sidebar icons
   -h, --help          Show this help
 
 Current user: $LOCAL_DIR
@@ -68,7 +74,7 @@ exists() {
 install_themes() {
     use_scope "$1"
     local theme new
-    for theme in "${THEMES[@]}"; do
+    for theme in "${ALL_THEMES[@]}"; do
         [[ -f $SOURCE_DIR/$theme/index.theme ]] ||
             die "$theme is missing. Run this script from the full Kaze folder."
         [[ ! $TARGET_DIR/$theme -ef $SOURCE_DIR/$theme ]] ||
@@ -77,7 +83,7 @@ install_themes() {
 
     echo "Installing to $TARGET_DIR"
     run mkdir -p -- "$TARGET_DIR"
-    for theme in "${THEMES[@]}"; do
+    for theme in "${ALL_THEMES[@]}"; do
         # Copy first and swap after, so a failed copy leaves the old one alone
         new="$TARGET_DIR/.$theme.new"
         run rm -rf -- "$new"
@@ -96,7 +102,7 @@ install_themes() {
 uninstall_themes() {
     use_scope "$1"
     local theme found=0
-    for theme in "${THEMES[@]}"; do
+    for theme in "${ALL_THEMES[@]}"; do
         exists "$TARGET_DIR/$theme" || continue
         (( found )) || echo "Uninstalling from $TARGET_DIR"
         found=1
@@ -104,12 +110,76 @@ uninstall_themes() {
         echo "  Removed $theme"
     done
 
+    # Don't leave Dolphin pointing at a theme that is gone
+    if (( EUID != 0 )); then
+        theme=$(dolphin_theme)
+        [[ $theme != Kaze-*-sidebar ]] || is_installed "$theme" || reset_dolphin_theme
+    fi
+
     if (( found )); then
         echo
         echo "Done. If you were using Kaze, pick another icon theme in System Settings."
     else
         echo "Kaze is not installed in $TARGET_DIR, nothing to remove."
     fi
+}
+
+is_installed() {
+    local dir
+    for dir in "$LOCAL_DIR" "$SYSTEM_DIR" /usr/share/icons; do
+        [[ ! -f $dir/$1/index.theme ]] || return 0
+    done
+    return 1
+}
+
+# The icon theme set for Dolphin alone, if any
+dolphin_theme() {
+    command -v kreadconfig6 >/dev/null || return 0
+    kreadconfig6 --file dolphinrc --group Icons --key Theme
+}
+
+reset_dolphin_theme() {
+    kwriteconfig6 --file dolphinrc --group Icons --key Theme --delete
+}
+
+# The sidebar and the file view ask for the same icon names, so the theme can
+# only make the usual folders monochrome, and only by size. The -symbolic names
+# are always monochrome, so use those in the sidebar's own list of places.
+# Drives aren't in that list, and the tray asks for the same names. So Dolphin
+# gets its own theme, which only replaces the drives.
+sidebar_icons() {
+    local places="${XDG_DATA_HOME:-${HOME:?HOME is not set}/.local/share}/user-places.xbel"
+    local icon name theme script=()
+    (( EUID != 0 )) || die "run this as your own user, without sudo."
+    [[ -f $places ]] || die "$places not found. Open Dolphin once, then try again."
+    command -v kwriteconfig6 >/dev/null && command -v kreadconfig6 >/dev/null ||
+        die "kreadconfig6 and kwriteconfig6 are needed for this. They come with KDE Plasma 6."
+
+    if [[ $1 == undo ]]; then
+        [[ $(dolphin_theme) != Kaze-*-sidebar ]] || reset_dolphin_theme
+    else
+        theme=$(kreadconfig6 --file kdeglobals --group Icons --key Theme)
+        [[ " ${THEMES[*]} " == *" $theme "* ]] ||
+            die "pick a Kaze theme in System Settings first, then try again."
+        is_installed "$theme-sidebar" ||
+            die "$theme-sidebar is not installed. Install Kaze again, then try again."
+        kwriteconfig6 --file dolphinrc --group Icons --key Theme "$theme-sidebar"
+    fi
+
+    for icon in "$SOURCE_DIR"/Kaze-dark/24x24/places/*-symbolic.svg; do
+        name=$(basename -- "$icon" -symbolic.svg)
+        if [[ $1 == undo ]]; then
+            script+=(-e "s|<bookmark:icon name=\"$name-symbolic\"/>|<bookmark:icon name=\"$name\"/>|")
+        else
+            script+=(-e "s|<bookmark:icon name=\"$name\"/>|<bookmark:icon name=\"$name-symbolic\"/>|")
+        fi
+    done
+
+    cp -p -- "$places" "$places.kaze-backup"
+    sed -i "${script[@]}" -- "$places"
+    echo "Done. Close and reopen Dolphin to see the change."
+    [[ $1 == undo ]] || echo "If you switch to another icon theme later, run this again or undo it."
+    echo "The previous list was saved to $places.kaze-backup"
 }
 
 status() {
@@ -135,6 +205,8 @@ Kaze icon theme
   2) Install for all users
   3) Uninstall for me only
   4) Uninstall for all users
+  5) Also make drives and your own folders monochrome in Dolphin's sidebar
+  6) Undo option 5
   q) Quit
 
 EOF
@@ -145,8 +217,10 @@ EOF
             2) install_themes system; return ;;
             3) uninstall_themes local; return ;;
             4) uninstall_themes system; return ;;
+            5) sidebar_icons symbolic; return ;;
+            6) sidebar_icons undo; return ;;
             q|Q) return ;;
-            *) echo "Please enter 1, 2, 3, 4 or q." ;;
+            *) echo "Please enter a number from 1 to 6, or q." ;;
         esac
     done
 }
@@ -157,6 +231,8 @@ case "$*" in
     "install --system") install_themes system ;;
     uninstall) uninstall_themes local ;;
     "uninstall --system") uninstall_themes system ;;
+    sidebar) sidebar_icons symbolic ;;
+    "sidebar --undo") sidebar_icons undo ;;
     -h|--help) usage ;;
     *) usage >&2; exit 2 ;;
 esac

@@ -112,6 +112,7 @@ It opens a menu with these options:
 - 👤 **Install for me only**, no admin password needed
 - 👥 **Install for all users** on the computer, which asks for your admin password
 - 🗑️ **Uninstall** either one
+- 🗂️ **Always monochrome sidebar** (optional). Dolphin's sidebar is already monochrome for the usual folders. This also covers drives at the Large size and folders you added yourself. You can also run `./optional.sh sidebar`, and `./optional.sh sidebar --undo` to go back. Run it again if you switch to another Kaze variant, or undo it if you switch away from Kaze
 
 > [!NOTE]
 > **Installing a package after using `optional.sh` or copying the icons by hand?** Remove that copy first, or the old icons may keep showing. Use either the script or the package, not both.
@@ -153,7 +154,7 @@ cp -r Kaze-* ~/.local/share/icons/
 Uninstall:
 
 ```sh
-rm -r ~/.local/share/icons/Kaze-{dark,light,twilight}
+rm -r ~/.local/share/icons/Kaze-{dark,light,twilight}{,-sidebar}
 ```
 
 </details>
