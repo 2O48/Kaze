@@ -17,7 +17,7 @@ options=(!strip !debug)
 package() {
     cd "$startdir/../.."
     install -d "$pkgdir/usr/share/icons"
-    cp -RP Kaze-dark Kaze-light Kaze-twilight "$pkgdir/usr/share/icons/"
+    cp -RP Kaze-{dark,light,twilight}{,-sidebar} "$pkgdir/usr/share/icons/"
     chmod -R u=rwX,go=rX "$pkgdir/usr/share/icons"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

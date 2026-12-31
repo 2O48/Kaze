@@ -4,7 +4,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-for theme in Kaze-dark Kaze-light Kaze-twilight; do
+for theme in Kaze-{dark,light,twilight}{,-sidebar}; do
     target=/usr/share/icons/$theme
     case ${1:-} in
         installed)

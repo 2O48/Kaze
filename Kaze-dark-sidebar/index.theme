@@ -1,0 +1,14 @@
+[Icon Theme]
+Name=Kaze-dark-sidebar
+Comment=Kaze-dark with monochrome drives at every size, for Dolphin's sidebar
+Inherits=Kaze-dark
+Hidden=true
+
+FollowsColorScheme=true
+
+Directories=24x24/devices
+
+[24x24/devices]
+Context=Devices
+Size=24
+Type=Fixed

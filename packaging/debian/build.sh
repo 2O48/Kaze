@@ -12,7 +12,7 @@ trap 'rm -rf -- "$root"' EXIT
 chmod 755 "$root"
 
 install -d "$root/DEBIAN" "$root/usr/share/icons"
-cp -RP Kaze-dark Kaze-light Kaze-twilight "$root/usr/share/icons/"
+cp -RP Kaze-{dark,light,twilight}{,-sidebar} "$root/usr/share/icons/"
 chmod -R u=rwX,go=rX "$root/usr"
 install -Dm644 packaging/debian/copyright "$root/usr/share/doc/kaze-icon-theme/copyright"
 
